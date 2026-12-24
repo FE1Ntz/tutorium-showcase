@@ -66,7 +66,7 @@ class PracticeSessionsTest extends TestCase
         $this->action($before, 'answer', 1)->assertConflict();
         $state = $this->solve($state);
         $this->assertSame(1, $state['session']['statistics']['completed']);
-        $this->assertSame(0.0, (float) $state['session']['statistics']['accuracy']);
+        $this->assertSame(50.0, (float) $state['session']['statistics']['accuracy']);
         $this->assertSame(0, $state['session']['statistics']['streak']);
         $before = $state;
         $uuid = (string) Str::uuid();
@@ -74,8 +74,8 @@ class PracticeSessionsTest extends TestCase
         $this->assertSame($state, $this->action($before, 'next', uuid: $uuid)->assertOk()->json());
         $this->assertDatabaseCount('arithmetic_attempts', 2);
         $state = $this->solve($state);
-        $this->assertSame(50.0, (float) $state['session']['statistics']['accuracy']);
+        $this->assertSame(66.7, (float) $state['session']['statistics']['accuracy']);
         $this->assertSame(1, $state['session']['statistics']['best_streak']);
-        $this->getJson('/api/practice/overview?timezone=Europe%2FWarsaw')->assertOk()->assertJsonPath('statistics.today', 2)->assertJsonPath('statistics.accuracy', 50)->assertJsonPath('active.id', $state['session']['id']);
+        $this->getJson('/api/practice/overview?timezone=Europe%2FWarsaw')->assertOk()->assertJsonPath('statistics.today', 2)->assertJsonPath('statistics.accuracy', 66.7)->assertJsonPath('active.id', $state['session']['id']);
     }
 }

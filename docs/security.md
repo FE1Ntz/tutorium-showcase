@@ -10,6 +10,8 @@
 
 The session action endpoint rejects client-supplied correctness and progress fields. Its service checks the current exercise and version before applying new actions. It stores receipts within the action transaction for consistent replay.
 
+Lessons are available only to signed-in students. A lesson question reaches the browser without its answer, and Laravel checks the response. The lesson API accepts no arbitrary numbers, and numbers solved in a divisor lesson are never given as an exercise. The list of lessons for an exercise does not depend on its numbers.
+
 ## Evidence and scope
 
 The source test suite covers unauthorized cross-tutor reads and writes, public calendar restrictions, account state, invitation handling, and student practice ownership. The [roster policy and Form Request](../code-examples/README.md#tutor-roster) illustrate the access boundary. This case study documents controls observed in the application code. It contains no production data or operational credentials.

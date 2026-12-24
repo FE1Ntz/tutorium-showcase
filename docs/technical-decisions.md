@@ -6,7 +6,7 @@ These records describe decisions visible in the code. The alternatives are desig
 
 | Field | Description |
 | --- | --- |
-| **Context** | The fraction trainer supports step-by-step learning, and the arithmetic trainer supports independently submitted answers. |
+| **Context** | The fraction trainer supports step-by-step learning, and all six trainers support independently submitted answers. |
 | **Problem** | Grading, feedback, and session progress need to agree across retries, reloads, and different clients. |
 | **Decision** | Generate problems, validate responses, and derive progress server-side. Return prompts, visualization data, and feedback for the React client to render. |
 | **Alternatives** | Grade in the browser, or share a grading library across client and server. |
@@ -34,3 +34,14 @@ These records describe decisions visible in the code. The alternatives are desig
 | **Alternatives** | Require registration before scheduling, or create placeholder user accounts for unregistered learners. |
 | **Trade-offs** | The application must reconcile local and registered profile information and handle unlinked entries. Tutors can continue scheduling during onboarding. |
 | **Consequences** | Authorization uses tutor ownership of the roster record. The resource can present account profile fields for linked learners and local roster fields for preliminary entries. |
+
+## ADR 004 · Knowledge graph in code
+
+| Field | Description |
+| --- | --- |
+| **Context** | Lessons and trainers cover connected ideas. Simplifying a fraction relies on common divisors, which rely on division without a remainder. |
+| **Problem** | Lists of related lessons written by hand for each exercise drift apart as content grows. |
+| **Decision** | Describe concepts and typed relations once, in PHP. Derive prerequisites and exercise reading lists from the graph, and check authored learning paths against it. Validate the graph, lessons, trainers, and translations together. |
+| **Alternatives** | Store the graph in database tables, or maintain lesson lists for each trainer step. |
+| **Trade-offs** | Content changes need a code change and a release. In return they go through review and tests, and need no migration or admin interface. |
+| **Consequences** | Concept, lesson, and fragment identifiers must stay stable. A renamed concept needs an alias. A trainer gets reading lists once its steps are mapped to concepts. |

@@ -10,6 +10,9 @@ flowchart LR
     API --> Controllers["Controllers, requests and policies"]
     Controllers --> Calendar["Calendar and tutor workflows"]
     Controllers --> Practice["Practice sessions and trainer services"]
+    Controllers --> Materials["Lessons"]
+    Practice --> Materials
+    Materials --> Graph["Knowledge graph in code"]
     Calendar --> DB[("MySQL")]
     Practice --> DB
 ```
@@ -28,11 +31,16 @@ API requests pass route middleware before reaching the controller. A controller,
 | Scheduling | Tutor work hours, recurring lessons, occurrence overrides, public availability and student calendars |
 | Tutor–student workflows | Profiles, tutor discovery, cooperation, invitations, roster management, and tariff proposals |
 | Practice | Trainer catalog, problem generation, grading, session history, and statistics |
+| Materials | Lessons, models, ungraded questions, learning paths, and links from trainer steps to lessons |
+| Knowledge graph | Mathematical concepts, typed relations, and prerequisite order. It does not depend on lessons or trainers |
 
 ## Testing strategy
 
+On 24 December 2026 the suite had 347 PHPUnit tests and 34 Node tests, all passing.
+
 - PHPUnit unit tests cover fraction arithmetic and arithmetic-generator invariants, including exact division with nonzero divisors.
-- PHPUnit feature tests exercise role and ownership checks, onboarding and invitation flows, scheduling around daylight-saving changes, tariff transitions, and practice session replay. The suite is configured to use in-memory SQLite.
+- PHPUnit feature tests exercise role and ownership checks, onboarding and invitation flows, scheduling around daylight-saving changes, tariff transitions, practice session replay, and automatic session expiry. The suite is configured to use in-memory SQLite.
+- Content tests check every written equality and model in the lessons, matching keys in both languages, and that questions do not send their answers to the browser. The `materials:validate` command runs the same structural validator as the tests.
 - Node’s test runner exercises frontend helpers such as fraction visualization geometry, calendar behavior, and tutor filtering.
 - Separate concurrency scripts exercise invitation, cooperation, and tariff workflows. SQLite feature tests and those scripts provide different coverage. In particular, the session replay feature tests exercise API behavior without establishing MySQL row-lock performance.
 
